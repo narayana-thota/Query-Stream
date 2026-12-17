@@ -1,0 +1,187 @@
+Phase 1: Project Foundation & Setup
+[ ] Get API Keys:
+
+[ ] Google AI Studio: Get your Gemini API key (for Q&A, Summaries, and Embeddings).
+
+[ ] Google Cloud: Create a project, enable the Text-to-Speech API, and get your credentials file.
+
+[ ] Database:
+
+[ ] Create a free MongoDB Atlas account and a new cluster.
+
+[ ] Get your database connection string and whitelist your IP address.
+
+[ ] Project Folders:
+
+[ ] Create a main project folder (e.g., QueryStream).
+
+[ ] Inside, create two folders: backend and frontend.
+
+[ ] Backend Setup (Node.js):
+
+[ ] cd backend and run npm init -y.
+
+[ ] Install core packages: npm install express mongoose cors dotenv jsonwebtoken bcryptjs
+
+[ ] Frontend Setup (React):
+
+[ ] cd frontend and run npm create vite@latest . (or npx create-react-app .).
+
+[ ] Install core packages: npm install axios react-router-dom
+
+Phase 2: Core Backend (User Authentication)
+This is the backbone. Your users need to own their data.
+
+[ ] Connect to DB: In your backend, create a db.js file to connect to MongoDB using Mongoose.
+
+[ ]Un User Model: Create a models/User.js file with a Mongoose schema (e.g., email, password).
+
+[ ] Password Hashing: Use bcryptjs to automatically hash passwords in a pre-save hook on your User model.
+
+[ ] Auth Routes: Create routes/auth.js for:
+
+[ ] POST /api/auth/register: Create a new user.
+
+[ ] POST /api/auth/login: Check credentials, compare hash, and generate a JWT (JSON Web Token).
+
+[ ] Auth Middleware: Create a middleware/auth.js file that verifies the JWT from the request header. This will protect your other routes.
+
+Phase 3: Core Frontend (Pages & Auth Flow)
+This is the skeleton of your React app.
+
+[ ] Routing: In your frontend, set up react-router-dom to handle pages.
+
+[ ] Create Page Components:
+
+[ ] LoginPage.js
+
+[ ] RegisterPage.js
+
+[ ] Dashboard.js (This will be the main app page after login).
+
+[ ] Auth Context: Create a global context (e.g., AuthContext.js) to manage the user's token and authentication state across the entire app.
+
+[ ] Protected Routes: Create a <ProtectedRoute> component that uses the AuthContext to redirect un-authed users from the Dashboard back to the LoginPage.
+
+[ ] Login/Register Forms: Build the forms that call your backend's /api/auth endpoints using axios.
+
+Phase 4: Feature 1 - To-Do List (Principle 1)
+This proves your user-specific data is working.
+
+[ ] Backend (Todo Model):
+
+[ ] Create models/Todo.js schema (e.g., text, completed, user [to link to the User]).
+
+[ ] Backend (Todo Routes):
+
+[ ] Create routes/todos.js and protect all routes with your auth middleware.
+
+[ ] GET /api/todos: Get all todos for the logged-in user.
+
+[ ] POST /api/todos: Create a new todo.
+
+[ ] PUT /api/todos/:id: Update a todo (e.g., toggle complete).
+
+[ ] DELETE /api/todos/:id: Delete a todo.
+
+[ ] Frontend (Todo Component):
+
+[ ] Inside your Dashboard.js, create a TodoList.js component.
+
+[ ] Build the UI to add, view, check, and delete todos by calling your /api/todos endpoints.
+
+Phase 5: Feature 2 - "Query" (PDF Q&A / RAG) (Principle 2)
+This is the main "intelligent" feature.
+
+[ ] Backend (Install):
+
+[ ] npm install @google/generative-ai (for Gemini).
+
+[ ] npm install multer (for file uploads).
+
+[ ] npm install pdf-parse (to extract text from PDFs).
+
+[ ] npm install langchain (for text splitting and RAG helpers).
+
+[ ] npm install @langchain/google-genai (LangChain helper for Gemini).
+
+[ ] npm install chromadb (or another vector store, like faiss-node). ChromaDB is a great, simple choice.
+
+[ ] Backend (Upload Route):
+
+[ ] Create routes/pdf.js with a POST /api/pdf/upload endpoint.
+
+[ ] Use multer to accept the file upload.
+
+[ ] Use pdf-parse to extract all text from the PDF buffer.
+
+[ ] Use LangChain to split the text into chunks (RecursiveCharacterTextSplitter).
+
+[ ] Use GeminiEmbeddings (from @langchain/google-genai) to create embeddings for each chunk.
+
+[ ] Store the chunks and their embeddings in your Vector Database (Chroma).
+
+[ ] Backend (Query Route):
+
+[ ] Create a POST /api/pdf/query endpoint.
+
+[ ] It receives a question (and a pdfId).
+
+[ ] Embed the question using the same Gemini model.
+
+[ ] Search your vector store for the most similar chunks (this is the "R" in RAG).
+
+[ ] Send the question + relevant_chunks (as context) to the Gemini API (gemini-pro).
+
+[ ] Return the AI's answer to the frontend.
+
+[ ] Frontend (PDF Components):
+
+[ ] Build a PdfUpload.js component with a file-drop area.
+
+[ ] Build a Chat.js component with a text input and a message window to call the /api/pdf/query endpoint and display results.
+
+Phase 6: Feature 3 - "Stream" (Podcast) (Principle 3)
+This is your unique "wow" feature.
+
+[ ] Backend (Install):
+
+[ ] npm install @google-cloud/text-to-speech
+
+[ ] Backend (Podcast Route):
+
+[ ] Create a POST /api/pdf/podcast endpoint.
+
+[ ] It receives the text to synthesize (e.g., the summary from a query, or the full text).
+
+[ ] Call the Google Cloud TTS API with this text.
+
+[ ] Specify a natural voice (e.g., en-US-Wavenet-D).
+
+[ ] Receive the audio data back and save it as an output.mp3 file in a public/static folder.
+
+[ ] Return the URL to this file (e.g., your-app.com/audio/output.mp3).
+
+[ ] Frontend (Audio Player):
+
+[ ] Add a "Generate Podcast" button to your PDF chat interface.
+
+[ ] When the button is clicked, call the /api/pdf/podcast endpoint.
+
+[ ] When the URL is returned, show an HTML5 <audio controls> player and set its src to the URL.
+
+Phase 7: Final Polish & Deployment
+[ ] Styling: Use a CSS framework like Tailwind CSS to make the entire application look clean, modern, and professional.
+
+[ ] UX: Add loading spinners, error messages, and toast notifications.
+
+[ ] Responsiveness: Ensure the app works well on a mobile device.
+
+[ ] Deployment:
+
+[ ] Backend: Deploy your Node.js app to Render (free tier is good).
+
+[ ] Frontend: Deploy your React app to Vercel or Netlify (free).
+
+[ ] Environment: Set all your API keys and your MongoDB string in the deployment service's environment variables.
+

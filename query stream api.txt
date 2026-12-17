@@ -1,0 +1,15 @@
+google ai studio api key:
+
+AIzaSyDzbSDZwusmVSQOyjPlQrbWBSPMb7pQMB8
+
+eleven labs api:
+
+sk_44dc3410088850c1dfe525cd99ed462fb4e5476ac6ff6f98
+
+mongo db api:
+
+Siva_1234
+
+JWT_SECRET:
+
+thotaomsadasivavenkatanarayana@23

@@ -30,7 +30,7 @@ const generateScript = async (text, tone, length) => {
     try {
         const completion = await groq.chat.completions.create({
             messages: [{ role: "user", content: prompt }],
-            model: "llama-3.3-70b-versatile",
+            model: "llama-3.1-8b-instant",
         });
         
         let script = completion.choices[0]?.message?.content || "Could not generate script.";

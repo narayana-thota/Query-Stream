@@ -88,7 +88,7 @@ router.post('/upload', authMiddleware, upload.single('pdf'), async (req, res) =>
                 content: `Summarize this text strictly in Markdown format with Executive Summary, Key Insights, and Action Items:\n\n${summaryContext}`
             }
         ],
-        model: "llama-3.3-70b-versatile",
+        model: "llama-3.1-8b-instant",
     });
 
     const aiSummary = completion.choices[0]?.message?.content || "No summary generated.";
